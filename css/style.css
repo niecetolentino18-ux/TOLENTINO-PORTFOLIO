@@ -1,5 +1,11 @@
+/* ==========================================================================
+   One-page portfolio — custom styles
+   Loaded after Bootstrap 5 so these tokens and components take precedence.
+   Replace bracketed placeholder text in index.html, not in this file.
+   ========================================================================== */
 
 :root {
+  /* Semantic colour roles */
   --color-bg: #f7f5f0;
   --color-surface: #ffffff;
   --color-ink: #172e2c;
@@ -7,12 +13,12 @@
   --color-accent: #0f6b61;
   --color-accent-strong: #0a4b44;
   --color-accent-soft: #dfeae6;
-  --color-hero: #0a3430;
+  --color-hero: #123a36;
   --color-hero-ink: #f7f5f0;
   --color-border: #d7d3c8;
   --color-focus: #0f6b61;
 
- 
+  /* Type scale — system fonts only */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --step--1: 0.875rem;
   --step-0: 1rem;
@@ -21,7 +27,7 @@
   --step-3: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
   --step-4: clamp(2.25rem, 1.7rem + 2.6vw, 3.5rem);
 
- 
+  /* Spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -31,7 +37,7 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  
+  /* Shape, elevation, motion */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-pill: 999px;
@@ -41,7 +47,8 @@
   --header-height: 68px;
 }
 
-
+/* ---------- Base ---------- */
+*,
 *::before,
 *::after { box-sizing: border-box; }
 
@@ -60,41 +67,6 @@ body {
 }
 
 img { display: block; max-width: 100%; height: auto; }
-
-.container,
-.container-fluid {
-  width: 100%;
-  max-width: none;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
-}
-
-.row {
-  --bs-gutter-x: 0;
-  --bs-gutter-y: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-  margin-right: 0;
-  margin-left: 0;
-}
-
-.row > * {
-  padding-right: 0;
-  padding-left: 0;
-}
-
-.col-12 { grid-column: 1 / -1; }
-
-@media (min-width: 768px) {
-  .row { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .col-md-6 { grid-column: span 6; }
-}
-
-@media (min-width: 992px) {
-  .col-lg-7 { grid-column: span 7; }
-  .col-lg-5 { grid-column: span 5; }
-}
 
 a { color: var(--color-accent); text-underline-offset: 3px; }
 a:hover { color: var(--color-accent-strong); }
@@ -121,7 +93,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
 
 .skip-link:focus { top: var(--space-4); }
 
-
+/* ---------- Header / navigation ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -179,7 +151,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
 .hero a:focus-visible,
 .site-footer a:focus-visible { outline-color: var(--color-hero-ink); }
 
-
+/* Buttons (Bootstrap variants, restyled with tokens) */
 .btn {
   --bs-btn-border-radius: var(--radius-sm);
   padding: 0.7rem 1.2rem;
@@ -211,7 +183,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
   --bs-btn-active-border-color: var(--color-hero-ink);
 }
 
-
+/* ---------- Shared section furniture ---------- */
 .eyebrow {
   margin: 0 0 var(--space-3);
   color: var(--color-accent);
@@ -248,7 +220,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
   font-size: var(--step--1);
 }
 
-
+/* ---------- Home / hero ---------- */
 .hero {
   padding-block: clamp(3.5rem, 6vw, 6.5rem);
   background: var(--color-hero);
@@ -300,7 +272,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
   letter-spacing: 0.04em;
 }
 
-
+/* ---------- About ---------- */
 .prose p {
   margin: 0 0 var(--space-4);
   max-width: 62ch;
@@ -339,7 +311,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
 .fact-list dt { color: var(--color-muted); font-weight: 600; }
 .fact-list dd { margin: 0; overflow-wrap: anywhere; }
 
-
+/* ---------- Skills ---------- */
 .skill-list {
   margin: 0;
   padding: 0;
@@ -390,7 +362,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
   white-space: nowrap;
 }
 
-
+/* ---------- Projects ---------- */
 .project-card {
   display: flex;
   height: 100%;
@@ -408,7 +380,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
   box-shadow: 0 12px 28px rgba(23, 46, 44, 0.1);
 }
 
-
+/* Artwork is portrait-oriented: contain it on a matte instead of cropping it. */
 .project-thumb {
   width: 100%;
   aspect-ratio: 3 / 4;
@@ -443,7 +415,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
   border-radius: var(--radius-sm);
 }
 
-
+/* ---------- Education ---------- */
 .education-panel { padding: clamp(1.25rem, 3vw, 2rem); }
 
 .education-list {
@@ -472,7 +444,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
   overflow-wrap: anywhere;
 }
 
-
+/* ---------- Contact ---------- */
 .contact-panel {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
@@ -531,7 +503,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
 .contact-value:hover { color: #ffffff; }
 .contact-panel a:focus-visible { outline-color: var(--color-hero-ink); }
 
-
+/* ---------- Footer ---------- */
 .site-footer {
   padding-block: var(--space-5);
   border-top: var(--border-hair);
@@ -546,7 +518,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
   gap: var(--space-2) var(--space-6);
 }
 
-
+/* ---------- Responsive adaptation ---------- */
 @media (max-width: 767.98px) {
   .hero-inner,
   .contact-panel { grid-template-columns: 1fr; }
@@ -573,7 +545,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 16px); }
   .skill-tag, .status-badge { white-space: normal; }
 }
 
-
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,
